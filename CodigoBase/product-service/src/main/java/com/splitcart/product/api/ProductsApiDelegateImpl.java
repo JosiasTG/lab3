@@ -19,7 +19,7 @@ import reactor.core.publisher.Mono;
  */
 @Component
 @RequiredArgsConstructor
-public class ProductsApiDelegateImpl  {
+public class ProductsApiDelegateImpl implements ProductsApiDelegate {
 
   private final ProductService service;
 
@@ -31,7 +31,7 @@ public class ProductsApiDelegateImpl  {
 
   @Override
   public Mono<ResponseEntity<Product>> getProductById(String id, ServerWebExchange exchange) {
-    return null;
+    return service.getById(id).map(ResponseEntity::ok);
   }
 
   @Override
